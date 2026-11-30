@@ -1,7 +1,7 @@
 import os
 import sqlite3
 import time
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = "/tmp/hsx_users.db" if os.path.exists("/tmp") else os.path.join(BASE_DIR, "hsx_users.db")
@@ -9,7 +9,13 @@ ADMIN_KEY = os.environ.get("HSX_ADMIN_KEY", "HSxMASTER786")
 DEFAULT_BLOCK_MSG = "Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi."
 ONLINE_WINDOW_SEC = 25
 
-app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
+app = Flask(__name__)
+
+
+def read_html(filename):
+    path = os.path.join(BASE_DIR, filename)
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()
 
 
 def get_db():
@@ -47,21 +53,13 @@ def add_cors_headers(resp):
 
 @app.route("/")
 def serve_index():
-    return send_from_directory(BASE_DIR, "index.html")
+    return read_html("index.html"), 200, {"Content-Type": "text/html; charset=utf-8"}
 
 
 @app.route("/admin")
 @app.route("/admin.html")
 def serve_admin():
-    return send_from_directory(BASE_DIR, "admin.html")
-
-
-@app.route("/<path:filename>")
-def serve_static_file(filename):
-    full_path = os.path.join(BASE_DIR, filename)
-    if os.path.isfile(full_path):
-        return send_from_directory(BASE_DIR, filename)
-    return send_from_directory(BASE_DIR, "index.html")
+    return read_html("admin.html"), 200, {"Content-Type": "text/html; charset=utf-8"}
 
 
 @app.route("/api/ping", methods=["POST", "OPTIONS"])
@@ -264,4 +262,4 @@ def api_admin_user_action():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8080))
     app.run(host="0.0.0.0", port=port, debug=False)
-                 
+    
