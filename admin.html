@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="theme-color" content="#090a0e">
+<title>ADMIN PANEL | @HSxMASTER</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com/"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap');
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(177, 43, 48, 0.22), transparent 45%),
+    radial-gradient(ellipse at 100% 85%, rgba(184, 123, 52, 0.09), transparent 38%),
+    #090a0e;
+  color: #f5f2ef;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px 14px 40px;
+  display: flex;
+  justify-content: center;
+}
+.title-font { font-family: 'Rajdhani', sans-serif; letter-spacing: 0.08em; }
+.panel-box {
+  background: linear-gradient(145deg, rgba(27, 27, 33, 0.98), rgba(16, 17, 22, 0.98));
+  border: 1px solid rgba(255, 92, 82, 0.22);
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.cyber-input {
+  background: #0b0c11;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  padding: 11px 13px;
+  font-family: monospace;
+  transition: all 0.2s ease;
+}
+.cyber-input:focus {
+  outline: none;
+  border-color: #ff655c;
+  box-shadow: 0 0 0 3px rgba(255, 85, 79, 0.12);
+}
+.btn-primary {
+  background: linear-gradient(100deg, #941f2a, #e0443e 58%, #bd823e);
+  box-shadow: 0 8px 22px rgba(191, 48, 48, 0.28);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+</style>
+</head>
+<body>
+<div class="w-full max-w-[680px] space-y-4">
+
+  <div class="panel-box p-4 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <img src="https://raw.githubusercontent.com/rajhashim4488-cloud/Logo-makes/refs/heads/main/logo.png" alt="Logo" class="w-12 h-12 rounded-2xl object-cover border border-red-500/40 bg-black">
+      <div>
+        <h1 class="text-xl font-bold title-font text-white uppercase leading-none">HSxMASTER ADMIN PANEL</h1>
+        <p class="text-[11px] text-red-400 mt-1">Server Live • Offline • Total • Usage Count • Limit &amp; Lock</p>
+      </div>
+    </div>
+    <button type="button" id="logoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-500/30 text-[11px] font-semibold text-red-300 transition">
+      Logout
+    </button>
+  </div>
+
+  <!-- Login Card -->
+  <div id="loginCard" class="panel-box p-6 space-y-4">
+    <div class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400">
+        <i class="fas fa-lock text-sm"></i>
+      </span>
+      <div>
+        <div class="text-sm font-bold text-white uppercase title-font">Admin Login</div>
+        <div class="text-[11px] text-gray-400">Apni Admin Key enter karein (Default: <span class="text-white font-mono">HSxMASTER786</span>)</div>
+      </div>
+    </div>
+
+    <div class="space-y-2.5">
+      <input type="password" id="adminKeyInp" class="cyber-input w-full text-xs" placeholder="Admin Key (HSxMASTER786)">
+      <input type="text" id="apiBaseInp" class="cyber-input w-full text-xs" placeholder="Backend URL (auto-detected if served by server.py)">
+      <button type="button" onclick="loginAdmin()" class="btn-primary w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white">
+        <i class="fas fa-unlock mr-1"></i> Open Admin Panel
+      </button>
+    </div>
+
+    <div id="loginErr" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/25 rounded-xl p-3">
+      Galat Admin Key ya server connect nahi ho saka!
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboardArea" class="hidden space-y-4">
+
+    <div class="grid grid-cols-3 gap-3">
+      <div class="panel-box p-4 text-center" style="border-color: rgba(16, 185, 129, 0.35);">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> LIVE NOW
+        </div>
+        <div id="liveCount" class="text-3xl font-bold text-white title-font mt-1">0</div>
+      </div>
+      <div class="panel-box p-4 text-center">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">OFFLINE</div>
+        <div id="offlineCount" class="text-3xl font-bold text-white title-font mt-1">0</div>
+      </div>
+      <div class="panel-box p-4 text-center" style="border-color: rgba(255, 85, 79, 0.35);">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-red-400">TOTAL USERS</div>
+        <div id="totalCount" class="text-3xl font-bold text-white title-font mt-1">0</div>
+      </div>
+    </div>
+
+    <div class="panel-box p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-bold uppercase tracking-wider text-red-300">
+          <i class="fas fa-comment-slash mr-1"></i> Limit Puri Hone Ka Message
+        </label>
+        <span id="lastUpdatedTag" class="text-[10px] text-gray-400 font-mono">Syncing...</span>
+      </div>
+      <input type="text" id="customLimitMessage" class="cyber-input w-full text-xs" value="Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi.">
+    </div>
+
+    <div class="panel-box p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-white">
+          <i class="fas fa-users text-red-400 mr-1.5"></i> Users &amp; Usage
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="statusFilter" onchange="renderUsers()" class="cyber-input text-[11px] py-1.5 px-2.5">
+            <option value="all">All</option>
+            <option value="live">Live</option>
+            <option value="offline">Offline</option>
+            <option value="blocked">Locked</option>
+          </select>
+          <button type="button" onclick="loadStats()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-white">
+            <i class="fas fa-sync-alt mr-1"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <input type="search" id="searchUserInp" oninput="renderUsers()" class="cyber-input w-full text-xs" placeholder="Search User ID...">
+
+      <div id="usersContainer" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+        <div class="text-xs text-gray-500 text-center py-6">Loading...</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const DEFAULT_API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+  ? window.location.origin
+  : 'http://127.0.0.1:8080';
+
+const apiBaseInp = document.getElementById('apiBaseInp');
+apiBaseInp.value = localStorage.getItem('hsx_admin_api_base') || DEFAULT_API_BASE;
+
+let adminKey = sessionStorage.getItem('hsx_admin_key') || '';
+let allUsers = [];
+let pollTimer = null;
+
+function getApiBase() {
+  const raw = (apiBaseInp.value || DEFAULT_API_BASE).trim().replace(/\/+$/, '');
+  localStorage.setItem('hsx_admin_api_base', raw);
+  return raw;
+}
+
+async function loginAdmin() {
+  const key = document.getElementById('adminKeyInp').value.trim();
+  const err = document.getElementById('loginErr');
+  if (!key) {
+    err.classList.remove('hidden');
+    return;
+  }
+  try {
+    const res = await fetch(`${getApiBase()}/api/admin/stats`, {
+      headers: { 'X-Admin-Key': key }
+    });
+    if (!res.ok) {
+      err.classList.remove('hidden');
+      return;
+    }
+    adminKey = key;
+    sessionStorage.setItem('hsx_admin_key', adminKey);
+    err.classList.add('hidden');
+    showDashboard();
+  } catch (e) {
+    err.classList.remove('hidden');
+  }
+}
+
+function showDashboard() {
+  document.getElementById('loginCard').classList.add('hidden');
+  document.getElementById('dashboardArea').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  loadStats();
+  if (!pollTimer) {
+    pollTimer = setInterval(loadStats, 4000);
+  }
+}
+
+function logoutAdmin() {
+  sessionStorage.removeItem('hsx_admin_key');
+  adminKey = '';
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+  document.getElementById('dashboardArea').classList.add('hidden');
+  document.getElementById('logoutBtn').classList.add('hidden');
+  document.getElementById('loginCard').classList.remove('hidden');
+}
+
+async function loadStats() {
+  if (!adminKey) return;
+  try {
+    const res = await fetch(`${getApiBase()}/api/admin/stats`, {
+      headers: { 'X-Admin-Key': adminKey }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    allUsers = data.users || [];
+    document.getElementById('liveCount').textContent = data.live ?? 0;
+    document.getElementById('offlineCount').textContent = data.offline ?? 0;
+    document.getElementById('totalCount').textContent = data.total ?? 0;
+    document.getElementById('lastUpdatedTag').textContent = 'Updated: ' + new Date().toLocaleTimeString();
+    renderUsers();
+  } catch (e) {}
+}
+
+function renderUsers() {
+  const container = document.getElementById('usersContainer');
+  const filter = document.getElementById('statusFilter').value;
+  const query = document.getElementById('searchUserInp').value.toLowerCase().trim();
+
+  const filtered = allUsers.filter(u => {
+    if (filter === 'live' && !u.online) return false;
+    if (filter === 'offline' && u.online) return false;
+    if (filter === 'blocked' && !u.blocked) return false;
+    if (query && !(u.user_id || '').toLowerCase().includes(query)) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="text-xs text-gray-500 text-center py-6">Abhi koi user record nahi hai.</div>';
+    return;
+  }
+
+  container.innerHTML = '';
+  filtered.forEach(u => {
+    const card = document.createElement('div');
+    card.className = 'rounded-2xl p-3.5 bg-[#0e0f14] border border-white/10 space-y-2.5';
+
+    const livePill = u.online
+      ? '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>LIVE</span>'
+      : '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>OFFLINE</span>';
+
+    const lockPill = u.blocked
+      ? '<span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-500/40 text-[10px] font-bold text-red-300">LOCKED</span>'
+      : '<span class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300">ALLOWED</span>';
+
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-white font-mono truncate">${u.user_id}</div>
+          <div class="text-[11px] text-gray-400 mt-0.5">
+            Used: <strong class="text-red-400 text-xs">${u.uses_count || 0} bar</strong> ${u.max_limit > 0 ? '<span class="text-amber-300">(Limit: ' + u.max_limit + ')</span>' : '<span class="text-gray-500">(No limit)</span>'}
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${livePill}
+          ${lockPill}
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-white/5">
+        <button type="button" onclick="sendUserAction('${u.user_id}', 'lock')" class="px-3 py-1.5 rounded-xl bg-red-600/30 hover:bg-red-600 border border-red-500/40 text-[11px] font-bold text-white transition">
+          <i class="fas fa-ban mr-1"></i> Send Limit Msg &amp; Lock
+        </button>
+        <button type="button" onclick="sendUserAction('${u.user_id}', 'allow')" class="px-3 py-1.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-600 border border-emerald-500/40 text-[11px] font-bold text-emerald-200 hover:text-white transition">
+          <i class="fas fa-check-circle mr-1"></i> Allow Access
+        </button>
+        <button type="button" onclick="sendUserAction('${u.user_id}', 'set_limit')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/30 text-[11px] font-semibold text-amber-200 transition">
+          <i class="fas fa-sliders-h mr-1"></i> Set Limit
+        </button>
+        <button type="button" onclick="sendUserAction('${u.user_id}', 'reset')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-gray-300 transition">
+          <i class="fas fa-redo mr-1"></i> Reset
+        </button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+async function sendUserAction(userId, action) {
+  if (!adminKey) return;
+  const payload = {
+    user_id: userId,
+    action: action,
+    block_message: document.getElementById('customLimitMessage').value.trim() || 'Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi.'
+  };
+
+  if (action === 'set_limit') {
+    const val = prompt('Max uses limit enter karein (0 = unlimited):', '0');
+    if (val === null) return;
+    const n = parseInt(val, 10);
+    if (isNaN(n) || n < 0) return;
+    payload.max_limit = n;
+  }
+
+  try {
+    const res = await fetch(`${getApiBase()}/api/admin/user-action`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Admin-Key': adminKey
+      },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      loadStats();
+    }
+  } catch (e) {}
+}
+
+if (adminKey) {
+  showDashboard();
+}
+</script>
+</body>
+</html>

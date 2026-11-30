@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="Update Free Fire profile bio using an Access Token with HSxMASTER's dark red Bio Changer tool.">
+<meta name="theme-color" content="#090a0e">
+<title>BIO CHANGER | @HSxMASTER</title>
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/rajhashim4488-cloud/Logo-makes/refs/heads/main/logo.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BIO CHANGER">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com/"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap');
+:root {
+  --bg-dark: #0a0505;
+  --card-bg: #120a0a;
+  --card-border: rgba(255, 50, 50, 0.15);
+  --accent-red: #ff3333;
+  --accent-dark: #990000;
+  --accent-glow: rgba(255, 50, 50, 0.3);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg-dark);
+  color: #f1f5f9;
+  min-height: 100vh;
+  margin: 0;
+  padding: 18px 14px 36px;
+  display: flex;
+  justify-content: center;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 50, 50, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(150, 0, 0, 0.05), transparent 42%),
+    linear-gradient(rgba(255,50,50,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,50,50,0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+.title-font { font-family: 'Rajdhani', sans-serif; }
+.panel-box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+.logo-box {
+  width: 100px;
+  height: 100px;
+  border-radius: 20px;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent-red), var(--accent-dark));
+  box-shadow: 0 0 30px var(--accent-glow);
+  transition: transform 0.3s ease;
+}
+.logo-box:hover {
+  transform: scale(1.05);
+}
+.logo-box img {
+  border-radius: 17px;
+}
+.step-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.4);
+  color: var(--accent-red);
+  font-weight: 700;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.cyber-input, .cyber-textarea {
+  background: #080303;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: monospace;
+  transition: all 0.25s ease;
+}
+.cyber-input:focus, .cyber-textarea:focus {
+  outline: none;
+  border-color: var(--accent-red);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+.btn-update {
+  background: linear-gradient(90deg, #990000 0%, #ff3333 100%);
+  box-shadow: 0 6px 24px rgba(255, 50, 50, 0.25);
+  transition: all 0.25s ease;
+  color: #fff;
+}
+.btn-update:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 50, 50, 0.4);
+}
+.btn-update:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.preset-chip {
+  background: #140808;
+  border: 1px solid rgba(255, 50, 50, 0.1);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.preset-chip:hover {
+  border-color: rgba(255, 50, 50, 0.6);
+  background: #200b0b;
+  color: var(--accent-red);
+}
+.social-pill {
+  background: #140808;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+.social-pill:hover {
+  border-color: rgba(255, 50, 50, 0.4);
+  background: #200b0b;
+  transform: translateY(-1px);
+}
+.response-box {
+  background: rgba(8, 3, 3, 0.95);
+  border: 1px solid rgba(255, 50, 50, 0.2);
+  border-left: 3px solid var(--accent-red);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #ff8080;
+}
+.response-box::-webkit-scrollbar { width: 4px; }
+.response-box::-webkit-scrollbar-thumb { background: var(--accent-red); border-radius: 4px; }
+.copy-btn-success {
+  background-color: var(--accent-red) !important;
+  color: #fff !important;
+}
+.animate-in {
+  animation: fadeIn 0.35s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.text-pink-500, .text-pink-400, .text-green-400, .text-green-300, .text-cyan-400 { color: var(--accent-red) !important; }
+.bg-pink-600\/20, .bg-green-600\/20 { background: rgba(255, 50, 50, 0.1) !important; }
+.border-pink-500\/40, .border-green-500\/40 { border-color: rgba(255, 50, 50, 0.4) !important; }
+.text-pink-300, .text-green-300 { color: #ff8080 !important; }
+.bg-pink-600\/30, .bg-green-600\/30 { background: rgba(255, 50, 50, 0.2) !important; }
+.hover\:bg-pink-600:hover, .hover\:bg-green-600:hover { background: var(--accent-red) !important; color: #fff !important; }
+.bg-cyan-500\/10, .bg-green-500\/10 { background: rgba(255, 50, 50, 0.1) !important; }
+.border-cyan-500\/25, .border-green-500\/25 { border-color: rgba(255, 50, 50, 0.25) !important; }
+.border-pink-500\/30, .border-green-500\/30 { border-color: rgba(255, 50, 50, 0.3) !important; }
+</style>
+
+<style id="hsx-final-theme">
+:root{
+ --bg-dark:#090a0e;--card-bg:#14151b;--card-border:rgba(255,83,76,.22);
+ --accent-red:#ff554f;--accent-dark:#a91f2a;--accent-glow:rgba(255,75,70,.22);
+}
+body{
+ font-family:'Space Grotesk',sans-serif!important;color:#f5f2ef!important;
+ background:
+  radial-gradient(ellipse at 50% -10%,rgba(177,43,48,.20),transparent 42%),
+  radial-gradient(ellipse at 100% 85%,rgba(184,123,52,.08),transparent 35%),
+  #090a0e!important;
+ padding:20px 14px 38px!important;overflow-x:hidden;
+}
+body:before{content:none!important}
+body>div{max-width:540px!important;gap:16px!important}
+.title-font{font-family:'Rajdhani',sans-serif!important;letter-spacing:.08em}
+.panel-box{
+ background:linear-gradient(145deg,rgba(27,27,33,.98),rgba(16,17,22,.98))!important;
+ border:1px solid rgba(255,92,82,.20)!important;border-radius:20px!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.035)!important;
+ padding:18px!important;backdrop-filter:blur(10px);
+}
+.panel-box:after{content:"";display:block;position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,#ff625a,#c79b58,transparent);opacity:.65}
+.logo-box{
+ width:108px!important;height:108px!important;border-radius:24px!important;padding:3px!important;
+ background:linear-gradient(135deg,#ff7168,#9f222b 60%,#d5a45e)!important;
+ box-shadow:0 0 0 6px rgba(255,91,80,.06),0 0 28px rgba(255,74,68,.20)!important;
+}
+.logo-box img{border-radius:21px!important}
+body h1{font-size:clamp(29px,8vw,38px)!important;text-shadow:0 3px 22px rgba(255,80,70,.18)}
+body h1:after{content:"";display:block;width:66px;height:3px;margin:10px auto 0;border-radius:9px;background:linear-gradient(90deg,#ff625a,#d5a45e)}
+body .text-red-500,body .text-red-400,body .text-pink-500,body .text-pink-400,
+body .text-green-400,body .text-green-300,body .text-cyan-400{color:#ff7770!important}
+.step-badge{background:rgba(255,83,76,.10)!important;border:1px solid rgba(255,104,94,.42)!important;color:#ff8178!important}
+.cyber-input,.cyber-textarea{
+ background:#0b0c11!important;border:1px solid rgba(255,255,255,.10)!important;
+ border-radius:13px!important;color:#fff!important;padding:13px!important;
+}
+.cyber-input:focus,.cyber-textarea:focus{border-color:#ff655c!important;box-shadow:0 0 0 3px rgba(255,85,79,.10)!important}
+.btn-update{
+ min-height:56px;border-radius:15px!important;
+ background:linear-gradient(100deg,#941f2a,#e0443e 58%,#bd823e)!important;
+ box-shadow:0 9px 25px rgba(191,48,48,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;
+ font-family:'Rajdhani',sans-serif!important;font-size:17px!important;letter-spacing:.12em!important;
+}
+.btn-update:hover:not(:disabled){filter:brightness(1.10);transform:translateY(-2px)}
+.preset-chip,.social-pill{
+ background:linear-gradient(110deg,#1d1d24,#17181e)!important;
+ border:1px solid rgba(255,255,255,.09)!important;border-radius:12px!important;color:#e8e4df!important;
+}
+.preset-chip:hover,.social-pill:hover{border-color:rgba(255,103,93,.55)!important;background:#292027!important;color:#ff9288!important}
+.response-box{background:#090a0e!important;border:1px solid rgba(255,90,80,.22)!important;border-left:3px solid #ff625a!important;color:#ffaaa3!important}
+#bioCounter{background:rgba(255,84,75,.10)!important;border-color:rgba(255,84,75,.25)!important;color:#ff8a82!important}
+#resultCard .panel-box{border-color:rgba(74,190,140,.30)!important}
+@media(max-width:380px){body{padding:15px 10px 30px!important}.panel-box{padding:15px!important}}
+</style>
+
+<style id="hsx-bio-library-style">
+.bio-library{background:linear-gradient(145deg,#19191f,#101116);border:1px solid rgba(255,105,91,.23);border-radius:20px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.library-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.library-title{font-family:Rajdhani,sans-serif;font-weight:800;font-size:15px;letter-spacing:.07em;color:#fff}
+.library-title i{color:#e9ad5d;margin-right:5px}
+.library-subtitle{font-size:10px;color:#96949a;margin-top:3px}
+.library-count{font-size:9px;font-weight:800;letter-spacing:.08em;padding:6px 8px;border-radius:8px;background:rgba(255,89,79,.12);border:1px solid rgba(255,89,79,.25);color:#ff8b81;white-space:nowrap}
+.bio-tabs{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none}
+.bio-tabs::-webkit-scrollbar{display:none}
+.bio-tab{flex:0 0 auto;padding:7px 11px;border-radius:9px;background:#222229;border:1px solid rgba(255,255,255,.07);color:#b8b5b2;font-size:10px;font-weight:700}
+.bio-tab.active{background:linear-gradient(100deg,#8f222b,#d64a42);border-color:#ec665b;color:#fff}
+.bio-library-list{display:grid;grid-template-columns:1fr;gap:8px;max-height:430px;overflow:auto;padding-right:2px}
+.bio-item{display:flex;align-items:center;gap:9px;text-align:left;width:100%;padding:10px 11px;border-radius:12px;background:#0e0f14;border:1px solid rgba(255,255,255,.075);color:#eee;transition:.18s}
+.bio-item:active{transform:scale(.985)}
+.bio-item:hover{border-color:rgba(255,103,91,.48);background:#1b171b}
+.bio-item-main{min-width:0;flex:1}
+.bio-item-name{font-size:10px;font-weight:800;color:#e9b36b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.bio-item-code{font-family:monospace;font-size:11px;color:#f2e8e1;overflow-wrap:anywhere;line-height:1.45}
+.bio-item-meta{font-size:9px;color:#85828a;margin-top:4px}
+.bio-item-icon{width:29px;height:29px;flex:0 0 29px;border-radius:9px;display:grid;place-items:center;background:rgba(255,86,78,.12);color:#ff8279}
+.library-note{font-size:9px;line-height:1.55;color:#89868d;margin-top:12px}
+.library-note i{color:#e4aa5e;margin-right:3px}
+.bio-empty{padding:18px;text-align:center;color:#85828a;font-size:11px}
+</style>
+</head>
+<body>
+<div class="w-full max-w-[460px] space-y-4">
+
+  <!-- Top Brand Header with Box Logo -->
+  <div class="flex flex-col items-center pt-2 pb-2">
+    <div class="logo-box mb-4">
+      <img src="https://raw.githubusercontent.com/rajhashim4488-cloud/Logo-makes/refs/heads/main/logo.png" alt="HSxMASTER Logo" class="w-full h-full rounded-full object-cover bg-black">
+    </div>
+    <h1 class="text-3xl font-bold title-font tracking-wider text-white uppercase text-center leading-none">
+      BIO CHANGER
+    </h1>
+    <p class="text-xs font-semibold tracking-widest uppercase mt-2 text-red-500">
+      BY <span class="text-red-400">@HSxMASTER</span>
+    </p>
+  </div>
+
+  <!-- PWA Install App Card -->
+  <div id="pwaInstallBox" class="panel-box p-4 animate-in" style="border-color: rgba(255, 98, 90, 0.35);">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="https://raw.githubusercontent.com/rajhashim4488-cloud/Logo-makes/refs/heads/main/logo.png" alt="App Icon" class="w-11 h-11 rounded-xl object-cover border border-red-500/40 shrink-0 bg-black">
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-white uppercase tracking-wider truncate">INSTALL BIO CHANGER APP</div>
+          <div id="pwaInstallHint" class="text-[11px] text-gray-400 truncate">Tap Install to download &amp; install app</div>
+        </div>
+      </div>
+      <button type="button" id="pwaInstallBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-white shrink-0 transition cursor-pointer" style="background: linear-gradient(90deg, #990000 0%, #ff3333 100%); box-shadow: 0 4px 16px rgba(255, 51, 51, 0.3);">
+        <i class="fas fa-download mr-1"></i> Install
+      </button>
+    </div>
+  </div>
+
+  <!-- How To Use Card -->
+  <div class="panel-box p-4">
+    <div class="flex items-center gap-2 mb-3">
+      <i class="fas fa-sliders-h text-red-500 text-sm"></i>
+      <span class="text-xs font-bold text-white uppercase tracking-wider">HOW TO USE</span>
+    </div>
+    <div class="space-y-3 text-xs text-gray-300">
+      <div class="flex items-start gap-3">
+        <span class="step-badge">1</span>
+        <p class="text-gray-200">Apna valid <strong class="text-white">Access Token</strong> neeche input box mein paste karein.</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="step-badge">2</span>
+        <p class="text-gray-200">Apna <strong class="text-white">New Bio</strong> likhein ya quick preset select karein.</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="step-badge">3</span>
+        <p class="text-gray-200"><strong class="text-red-400">UPDATE BIO</strong> button par tap karein, link open hoga aur bio change ho jayega.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access Token Input Card -->
+  <div class="panel-box p-4">
+    <div class="flex items-center justify-between mb-2.5">
+      <div>
+        <div class="text-xs font-bold text-white">Access Token</div>
+        <div class="text-[11px] text-gray-500">Paste your generated access_token</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="clearField('tokenInp')" class="px-2.5 py-1 rounded-lg bg-[#140808] hover:bg-[#200b0b] border border-white/10 text-[11px] font-medium text-gray-300 flex items-center gap-1.5 transition">
+          <i class="fas fa-trash-alt text-[10px] text-gray-400"></i> Clear
+        </button>
+        <button type="button" onclick="pasteIntoField('tokenInp')" class="px-2.5 py-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-[11px] font-semibold text-red-300 flex items-center gap-1.5 transition">
+          <i class="fas fa-paste text-[10px]"></i> Paste
+        </button>
+      </div>
+    </div>
+
+    <div class="relative">
+      <input type="text" id="tokenInp" class="cyber-input w-full rounded-xl py-3 px-3.5 pr-9 text-xs placeholder-gray-600" placeholder="Enter your access token here..." autocomplete="off">
+      <button type="button" onclick="clearField('tokenInp')" id="clearTokenIcon" class="absolute right-3 top-3 text-gray-500 hover:text-red-400 transition hidden">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- New Bio Input Card -->
+  <div class="panel-box p-4 space-y-3">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-xs font-bold text-white">New Bio Text</div>
+        <div class="text-[11px] text-gray-500">Enter bio to set on profile</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bioCounter" class="text-[11px] font-mono text-red-400 bg-red-500/10 border border-red-500/25 px-2 py-0.5 rounded-md">0 chars</span>
+        <button type="button" onclick="clearField('bioInp')" class="px-2.5 py-1 rounded-lg bg-[#140808] hover:bg-[#200b0b] border border-white/10 text-[11px] font-medium text-gray-300 flex items-center gap-1.5 transition">
+          <i class="fas fa-times text-[10px] text-gray-400"></i> Clear
+        </button>
+      </div>
+    </div>
+
+    <textarea id="bioInp" rows="3" class="cyber-textarea w-full rounded-xl p-3 text-xs placeholder-gray-600 resize-none" placeholder="Write your new bio here..."></textarea>
+
+    <!-- 50+ Free Fire Bio Library -->
+    <section class="bio-library">
+      <div class="library-heading">
+        <div>
+          <div class="library-title"><i class="fas fa-crown"></i> FREE FIRE BIO COLLECTION</div>
+          <div class="library-subtitle">50 stylish bios • Punjabi + English • FF colour codes</div>
+        </div>
+        <span class="library-count">50 BIOS</span>
+      </div>
+      <input id="bioSearch" class="cyber-input w-full" type="search" placeholder="Search bios..." autocomplete="off">
+      <div class="bio-tabs" id="bioTabs">
+        <button class="bio-tab active" data-filter="All">All</button>
+        <button class="bio-tab" data-filter="Punjabi">Punjabi</button>
+        <button class="bio-tab" data-filter="English">English</button>
+        <button class="bio-tab" data-filter="Attitude">Attitude</button>
+        <button class="bio-tab" data-filter="Gaming">Gaming</button>
+      </div>
+      <div id="bioLibraryList" class="bio-library-list"></div>
+      <p class="library-note"><i class="fas fa-info-circle"></i> Bio select karo — woh upar New Bio Text mein aa jayegi. Colour tags jaise [FF0000] Free Fire format hain. Game ki limit/version ke mutabiq tags bhi character count mein aa sakte hain.</p>
+    </section>
+  </div>
+
+  <!-- Submit Button -->
+  <button type="button" onclick="updateBioDirect()" id="submitBtn" class="btn-update w-full rounded-xl py-3.5 px-4 font-bold title-font text-white text-base tracking-widest uppercase flex items-center justify-center gap-2">
+    UPDATE BIO <i class="fas fa-bolt text-xs"></i>
+  </button>
+
+  <!-- Result Card -->
+  <div id="resultCard" class="hidden animate-in">
+    <div class="panel-box p-4 border-red-500/30 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="statusBadge" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            LAUNCHED
+          </span>
+          <span id="statusSummary" class="text-xs font-semibold text-white">Bio request opened</span>
+        </div>
+        <button type="button" onclick="copyResponse()" id="copyRespBtn" class="text-[10px] bg-red-600/30 hover:bg-red-600 px-2.5 py-1 rounded-lg transition flex items-center gap-1 text-white">
+          <i class="fas fa-copy text-[10px]"></i> COPY
+        </button>
+      </div>
+
+      <div>
+        <div class="text-[10px] font-bold text-red-400 uppercase tracking-wider mb-1.5">Opened URL</div>
+        <div id="apiResponseBox" class="response-box">Waiting...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Card -->
+  <div id="errorCard" class="hidden animate-in">
+    <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 text-center">
+      <i class="fas fa-exclamation-triangle text-red-500 text-xl mb-1.5"></i>
+      <h3 id="errorTitle" class="text-red-400 font-bold text-xs uppercase tracking-wider">Error</h3>
+      <p id="errorDesc" class="text-[11px] text-gray-400 mt-1">Something went wrong. Please check your token and bio.</p>
+    </div>
+  </div>
+
+  <!-- Connect Section -->
+  <div class="pt-2">
+    <p class="text-[10px] text-gray-400 text-center uppercase tracking-widest font-semibold mb-3">
+      CONNECT WITH @HSxMASTER
+    </p>
+    <div class="grid grid-cols-2 gap-2.5">
+      <a href="https://t.me/crackingteam22" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+          <i class="fab fa-telegram-plane text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">Telegram</span>
+      </a>
+      <a href="https://www.tiktok.com/@hsxmaster?_r=1&_t=ZS-9AoqYMyBi57" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
+          <i class="fab fa-tiktok text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">TikTok</span>
+      </a>
+      <a href="https://youtube.com/@rajahashim-n7n?si=kvmt9GHVH2xPkTDf" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center shrink-0">
+          <i class="fab fa-youtube text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">YouTube</span>
+      </a>
+      <a href="https://t.me/crackingteam22" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center shrink-0">
+          <i class="fas fa-at text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">@HSxMASTER</span>
+      </a>
+    </div>
+
+    <div class="text-center mt-4">
+      <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+        DEVELOPED BY <span class="text-red-400 font-semibold">@HSxMASTER</span>
+      </p>
+      <button type="button" onclick="hsxOpenAdminModal()" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#181820] hover:bg-[#241b1e] border border-red-500/25 text-[10px] font-semibold uppercase tracking-wider text-red-300 transition">
+        <i class="fas fa-user-shield text-[10px]"></i> Admin Panel
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Clean Install & Download Modal -->
+<div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.78); backdrop-filter: blur(6px);">
+  <div class="panel-box w-full max-w-[380px] p-5 space-y-4 animate-in" style="border-color: rgba(255, 98, 90, 0.45);">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="https://raw.githubusercontent.com/rajhashim4488-cloud/Logo-makes/refs/heads/main/logo.png" alt="Logo" class="w-11 h-11 rounded-xl object-cover border border-red-500/40 bg-black">
+        <div>
+          <div class="text-sm font-bold text-white uppercase title-font tracking-wider">BIO CHANGER APP</div>
+          <div class="text-[10px] text-red-400 uppercase tracking-wider">BY @HSxMASTER</div>
+        </div>
+      </div>
+      <button type="button" id="closeInstallModal" class="w-8 h-8 rounded-lg bg-[#1c1416] text-gray-300 hover:text-white flex items-center justify-center">
+        <i class="fas fa-times text-xs"></i>
+      </button>
+    </div>
+
+    <p class="text-xs text-gray-300 leading-relaxed">
+      Home screen app install karne ke liye Chrome mein <strong class="text-white">⋮</strong> menu khol kar <strong class="text-red-400">Add to Home screen</strong> ya <strong class="text-red-400">Install app</strong> tap karein.
+    </p>
+
+    <div class="flex items-center gap-2">
+      <button type="button" id="redownloadAppBtn" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition" style="background: linear-gradient(90deg, #990000 0%, #ff3333 100%);">
+        <i class="fas fa-download mr-1"></i> Download Again
+      </button>
+      <button type="button" id="doneInstallModal" class="py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#1d1d24] text-gray-200 border border-white/10">
+        OK
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const tokenInp = document.getElementById('tokenInp');
+const bioInp = document.getElementById('bioInp');
+const clearTokenIcon = document.getElementById('clearTokenIcon');
+const bioCounter = document.getElementById('bioCounter');
+
+tokenInp.addEventListener('input', () => {
+  if (tokenInp.value.length > 0) {
+    clearTokenIcon.classList.remove('hidden');
+  } else {
+    clearTokenIcon.classList.add('hidden');
+  }
+});
+
+bioInp.addEventListener('input', () => {
+  bioCounter.textContent = `${bioInp.value.length} chars`;
+});
+
+function clearField(id) {
+  const el = document.getElementById(id);
+  el.value = '';
+  if (id === 'tokenInp') {
+    clearTokenIcon.classList.add('hidden');
+  }
+  if (id === 'bioInp') {
+    bioCounter.textContent = '0 chars';
+  }
+  el.focus();
+}
+
+async function pasteIntoField(id) {
+  const el = document.getElementById(id);
+  try {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      const txt = await navigator.clipboard.readText();
+      if (txt) {
+        el.value = txt.trim();
+        if (id === 'tokenInp') {
+          clearTokenIcon.classList.remove('hidden');
+        }
+        el.focus();
+        return;
+      }
+    }
+  } catch (e) {}
+  el.focus();
+  alert('Press and hold inside the input box to Paste');
+}
+
+function setPresetBio(text) {
+  bioInp.value = text;
+  bioCounter.textContent = `${bioInp.value.length} chars`;
+  bioInp.focus();
+}
+
+function showError(title, desc) {
+  document.getElementById('resultCard').classList.add('hidden');
+  document.getElementById('errorTitle').textContent = title;
+  document.getElementById('errorDesc').textContent = desc;
+  document.getElementById('errorCard').classList.remove('hidden');
+}
+
+function updateBioDirect() {
+  const accessToken = tokenInp.value.trim();
+  const newBio = bioInp.value.trim();
+
+  document.getElementById('resultCard').classList.add('hidden');
+  document.getElementById('errorCard').classList.add('hidden');
+
+  if (!accessToken) {
+    showError('Missing Access Token', 'Pehle apna Access Token enter karein.');
+    tokenInp.focus();
+    return;
+  }
+
+  if (!newBio) {
+    showError('Missing Bio', 'Pehle apna New Bio text enter karein.');
+    bioInp.focus();
+    return;
+  }
+
+  if (!hsxRecordUsageAndCheckLock()) {
+    return;
+  }
+
+  const url = `https://xnf-free-api.vercel.app/bio?access_token=${encodeURIComponent(accessToken)}&bio=${encodeURIComponent(newBio)}`;
+
+  document.getElementById('statusBadge').textContent = 'LAUNCHED';
+  document.getElementById('statusBadge').className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+  document.getElementById('statusSummary').textContent = 'Bio request opened in new tab';
+  document.getElementById('apiResponseBox').textContent = url;
+  document.getElementById('resultCard').classList.remove('hidden');
+
+  const win = window.open(url, '_blank', 'noopener,noreferrer');
+  if (!win) {
+    window.location.href = url;
+  }
+}
+
+function copyResponse() {
+  const text = document.getElementById('apiResponseBox').textContent;
+  const copyBtn = document.getElementById('copyRespBtn');
+  if (!text) return;
+
+  const done = () => {
+    const prev = copyBtn.innerHTML;
+    copyBtn.innerHTML = '<i class="fas fa-check text-[10px]"></i> COPIED';
+    copyBtn.classList.add('copy-btn-success');
+    setTimeout(() => {
+      copyBtn.innerHTML = prev;
+      copyBtn.classList.remove('copy-btn-success');
+    }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  cb();
+}
+
+const bioPresets = [{"category": "Punjabi", "name": "Sheran Wargi", "bio": "[FF3333]SHERAN WARGI [FFD166]RAAJ"}, {"category": "Punjabi", "name": "Apna Time", "bio": "[FFD166]APNA TIME [FFFFFF]CHALDA"}, {"category": "Punjabi", "name": "Pind Da Munda", "bio": "[42E6A4]PIND DA [FFFFFF]MUNDA"}, {"category": "Punjabi", "name": "Yaari", "bio": "[FF5E78]YAARI [FFFFFF]DIL TON"}, {"category": "Punjabi", "name": "Jatt Style", "bio": "[FFD166]JATT [FF4545]STYLE"}, {"category": "Punjabi", "name": "Sadaa Naam", "bio": "[FFFFFF]SADA NAAM [FF4545]KAafi"}, {"category": "Punjabi", "name": "Punjab Pride", "bio": "[42E6A4]PUNJAB [FFD166]PRIDE"}, {"category": "Punjabi", "name": "Chup Reh", "bio": "[FF4545]CHUP REH [FFFFFF]BAS"}, {"category": "Punjabi", "name": "Mitti Punjab", "bio": "[FFD166]MITTI PUNJAB [FFFFFF]DI"}, {"category": "Punjabi", "name": "Dil Da Raja", "bio": "[FF5E78]DIL DA [FFD166]RAJA"}, {"category": "Punjabi", "name": "Sher Putt", "bio": "[FF4545]SHER [FFFFFF]PUTT"}, {"category": "Punjabi", "name": "Yaari Pakki", "bio": "[42E6A4]YAARI [FFFFFF]PAKKI"}, {"category": "Punjabi", "name": "Gall Mukdi", "bio": "[FFD166]GALL [FF4545]MUKDI"}, {"category": "Punjabi", "name": "Pind Life", "bio": "[42E6A4]PIND LIFE [FFFFFF]♥"}, {"category": "Punjabi", "name": "Sohni Soch", "bio": "[FF5E78]SOHNI [FFFFFF]SOCH"}, {"category": "Punjabi", "name": "Vakhri Pehchaan", "bio": "[FFD166]VAKHRI [FF4545]PEHCHAAN"}, {"category": "Punjabi", "name": "Dil Saaf", "bio": "[FFFFFF]DIL SAAF [42E6A4]NIYAT"}, {"category": "Punjabi", "name": "Punjab King", "bio": "[FFD166]PUNJAB [FF4545]KING"}, {"category": "Punjabi", "name": "Chak De", "bio": "[FF4545]CHAK DE [FFFFFF]FATTE"}, {"category": "Punjabi", "name": "Mauj Life", "bio": "[42E6A4]MAUJ [FFD166]LIFE"}, {"category": "English", "name": "Born To Win", "bio": "[FFD166]BORN TO WIN [FFFFFF]★"}, {"category": "English", "name": "No Limits", "bio": "[FF4545]NO LIMITS [FFFFFF]∞"}, {"category": "English", "name": "Stay Royal", "bio": "[D6B4FF]STAY ROYAL [FFFFFF]♛"}, {"category": "English", "name": "Silent Moves", "bio": "[42E6A4]SILENT MOVES"}, {"category": "English", "name": "Fearless", "bio": "[FF4545]FEARLESS [FFD166]SOUL"}, {"category": "English", "name": "Dream Big", "bio": "[FFFFFF]DREAM BIG [42E6A4]★"}, {"category": "English", "name": "One Life", "bio": "[FFD166]ONE LIFE [FF4545]ONE SHOT"}, {"category": "English", "name": "Legends", "bio": "[D6B4FF]LEGENDS NEVER [FFFFFF]QUIT"}, {"category": "English", "name": "Be Different", "bio": "[42E6A4]BE DIFFERENT"}, {"category": "English", "name": "Game Changer", "bio": "[FF4545]GAME [FFD166]CHANGER"}, {"category": "Attitude", "name": "King Mode", "bio": "[FFD166]KING MODE [FFFFFF]ON"}, {"category": "Attitude", "name": "Zero Fear", "bio": "[FF4545]ZERO FEAR [FFFFFF]ONLY POWER"}, {"category": "Attitude", "name": "My Rules", "bio": "[D6B4FF]MY LIFE [FFFFFF]MY RULES"}, {"category": "Attitude", "name": "Unbothered", "bio": "[42E6A4]UNBOTHERED [FFFFFF]ツ"}, {"category": "Attitude", "name": "Rare Breed", "bio": "[FFD166]RARE [FF4545]BREED"}, {"category": "Attitude", "name": "No Copy", "bio": "[FF4545]NO COPY [FFFFFF]ORIGINAL"}, {"category": "Attitude", "name": "Top Class", "bio": "[FFD166]TOP CLASS [FFFFFF]ALWAYS"}, {"category": "Attitude", "name": "Own Boss", "bio": "[42E6A4]OWN BOSS [FFFFFF]♛"}, {"category": "Attitude", "name": "Limitless", "bio": "[D6B4FF]LIMITLESS [FFFFFF]MIND"}, {"category": "Attitude", "name": "Respect", "bio": "[FFFFFF]RESPECT ALL [FF4545]FEAR NONE"}, {"category": "Gaming", "name": "Head Hunter", "bio": "[FF4545]HEAD HUNTER"}, {"category": "Gaming", "name": "One Tap", "bio": "[FFD166]ONE TAP [FFFFFF]KING"}, {"category": "Gaming", "name": "Booyah", "bio": "[42E6A4]BOOYAH [FFD166]★"}, {"category": "Gaming", "name": "Clutch King", "bio": "[FF4545]CLUTCH [FFD166]KING"}, {"category": "Gaming", "name": "Pro Player", "bio": "[FFFFFF]PRO PLAYER [42E6A4]ツ"}, {"category": "Gaming", "name": "Aim Perfect", "bio": "[FFD166]AIM [FFFFFF]PERFECT"}, {"category": "Gaming", "name": "Rush Master", "bio": "[FF4545]RUSH [FFFFFF]MASTER"}, {"category": "Gaming", "name": "Rank Push", "bio": "[42E6A4]RANK PUSHER"}, {"category": "Gaming", "name": "Elite Squad", "bio": "[D6B4FF]ELITE [FFFFFF]SQUAD"}, {"category": "Gaming", "name": "Victory", "bio": "[FFD166]VICTORY [FF4545]HUNTER"}];
+
+let activeBioFilter = 'All';
+function renderBioLibrary(){
+  const list = document.getElementById('bioLibraryList');
+  if(!list) return;
+  const term = (document.getElementById('bioSearch')?.value || '').toLowerCase().trim();
+  const filtered = bioPresets.filter(item =>
+    (activeBioFilter === 'All' || item.category === activeBioFilter) &&
+    (item.name.toLowerCase().includes(term) || item.bio.toLowerCase().includes(term) || item.category.toLowerCase().includes(term))
+  );
+  list.innerHTML = '';
+  if(!filtered.length){
+    list.innerHTML = '<div class="bio-empty">No bio found. Try another search.</div>';
+    return;
+  }
+  filtered.forEach(item => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bio-item';
+    button.innerHTML = '<span class="bio-item-icon"><i class="fas fa-wand-magic-sparkles"></i></span><span class="bio-item-main"><span class="bio-item-name"></span><span class="bio-item-code"></span><span class="bio-item-meta"></span></span><i class="fas fa-chevron-right text-xs" style="color:#a5a0a0"></i>';
+    button.querySelector('.bio-item-name').textContent = item.name + ' • ' + item.category;
+    button.querySelector('.bio-item-code').textContent = item.bio;
+    button.querySelector('.bio-item-meta').textContent = item.bio.length + '/50 characters including colour tags • Tap to use';
+    button.addEventListener('click', () => {
+      setPresetBio(item.bio);
+      document.getElementById('bioInp').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    list.appendChild(button);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderBioLibrary();
+  document.getElementById('bioSearch')?.addEventListener('input', renderBioLibrary);
+  document.getElementById('bioTabs')?.addEventListener('click', event => {
+    const tab = event.target.closest('[data-filter]');
+    if(!tab) return;
+    activeBioFilter = tab.dataset.filter;
+    document.querySelectorAll('.bio-tab').forEach(el => el.classList.toggle('active', el === tab));
+    renderBioLibrary();
+  });
+});
+
+// PWA Manifest + Service Worker + Direct HTML App Download on Install Tap
+(function initBioChangerPWA() {
+  const iconUrl = "https://raw.githubusercontent.com/rajhashim4488-cloud/Logo-makes/refs/heads/main/logo.png";
+  const manifestData = {
+    name: "BIO CHANGER | @HSxMASTER",
+    short_name: "BIO CHANGER",
+    description: "Update Free Fire profile bio using Access Token by @HSxMASTER.",
+    start_url: "./",
+    scope: "./",
+    display: "standalone",
+    background_color: "#090a0e",
+    theme_color: "#090a0e",
+    orientation: "portrait",
+    icons: [
+      { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+
+  try {
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = manifestUrl;
+    document.head.appendChild(link);
+  } catch (e) {}
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    const swCode = `
+      const CACHE_NAME = "hsx-bio-changer-v2";
+      self.addEventListener("install", (event) => self.skipWaiting());
+      self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+      self.addEventListener("fetch", (event) => {
+        if (event.request.method !== "GET") return;
+        event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+      });
+    `;
+    try {
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(() => {});
+    } catch (e) {}
+  }
+
+  let deferredPrompt = null;
+  const installBox = document.getElementById("pwaInstallBox");
+  const installBtn = document.getElementById("pwaInstallBtn");
+  const installModal = document.getElementById("installModal");
+  const closeInstallModal = document.getElementById("closeInstallModal");
+  const doneInstallModal = document.getElementById("doneInstallModal");
+  const redownloadAppBtn = document.getElementById("redownloadAppBtn");
+
+  function triggerAppFileDownload() {
+    try {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = "BIO-CHANGER-HSxMASTER.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+    } catch (e) {}
+  }
+
+  function openModal() {
+    if (installModal) {
+      installModal.classList.remove("hidden");
+      installModal.classList.add("flex");
+    }
+  }
+
+  function closeModal() {
+    if (installModal) {
+      installModal.classList.add("hidden");
+      installModal.classList.remove("flex");
+    }
+  }
+
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone && installBox) {
+    installBox.classList.add("hidden");
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBox) installBox.classList.remove("hidden");
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        try {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+        } catch (e) {}
+        deferredPrompt = null;
+      }
+      openModal();
+    });
+  }
+
+  redownloadAppBtn?.addEventListener("click", triggerAppFileDownload);
+  closeInstallModal?.addEventListener("click", closeModal);
+  doneInstallModal?.addEventListener("click", closeModal);
+  installModal?.addEventListener("click", (e) => {
+    if (e.target === installModal) closeModal();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    closeModal();
+    if (installBox) installBox.classList.add("hidden");
+  });
+})();
+</script>
+
+<!-- Full-Screen Lock Overlay -->
+<div id="hsxLockOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center p-5" style="background: rgba(7, 8, 12, 0.97); backdrop-filter: blur(12px);">
+  <div class="panel-box w-full max-w-[400px] p-6 text-center space-y-4" style="border-color: rgba(255, 85, 79, 0.55); box-shadow: 0 0 40px rgba(255, 50, 50, 0.25);">
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400 text-2xl">
+      <i class="fas fa-ban"></i>
+    </div>
+    <h2 class="text-xl font-bold title-font uppercase tracking-wider text-white">ACCESS LOCKED</h2>
+    <p id="hsxLockMessageText" class="text-xs text-red-300 leading-relaxed bg-red-500/10 border border-red-500/25 rounded-xl p-3">
+      Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi.
+    </p>
+    <div class="text-[11px] text-gray-400 font-mono">
+      Session ID: <span id="hsxLockSessionId" class="text-white">-</span>
+    </div>
+    <button type="button" onclick="hsxSyncLockState()" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition" style="background: linear-gradient(90deg, #990000 0%, #ff3333 100%);">
+      <i class="fas fa-sync-alt mr-1"></i> Recheck Status
+    </button>
+    <div>
+      <button type="button" onclick="hsxOpenAdminModal()" class="text-[10px] text-gray-500 hover:text-red-400 underline">
+        Admin Login
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Integrated HSxMASTER Admin Panel Modal -->
+<div id="hsxAdminModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-3" style="background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px);">
+  <div class="panel-box w-full max-w-[540px] max-h-[90vh] overflow-y-auto p-4 space-y-4" style="border-color: rgba(255, 98, 90, 0.45);">
+    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400">
+          <i class="fas fa-user-shield text-xs"></i>
+        </span>
+        <div>
+          <div class="text-sm font-bold text-white uppercase title-font tracking-wider">HSxMASTER ADMIN PANEL</div>
+          <div class="text-[10px] text-gray-400">Live • Offline • Total • Usage Count • Limit &amp; Lock</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="hsxAdminLogoutBtn" onclick="hsxLogoutAdmin()" class="hidden px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/30 border border-red-500/30 text-[10px] font-semibold text-red-300">
+          Logout
+        </button>
+        <button type="button" onclick="hsxCloseAdminModal()" class="w-8 h-8 rounded-lg bg-[#1d1d24] text-gray-300 hover:text-white flex items-center justify-center">
+          <i class="fas fa-times text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="hsxAdminLoginBox" class="space-y-3">
+      <div class="text-xs text-gray-300">Admin Key enter karein (Default: <strong class="text-white font-mono">HSxMASTER786</strong>):</div>
+      <div class="flex gap-2">
+        <input type="password" id="hsxAdminKeyInput" class="cyber-input flex-1 text-xs" placeholder="Enter Admin Key (HSxMASTER786)">
+        <button type="button" onclick="hsxLoginAdmin()" class="px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white" style="background: linear-gradient(90deg, #990000 0%, #ff3333 100%);">
+          Unlock
+        </button>
+      </div>
+      <div id="hsxAdminLoginErr" class="text-[11px] text-red-400 hidden">Galat Admin Key! Dobara try karein.</div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="hsxAdminDashboard" class="hidden space-y-4">
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="rounded-xl p-3 bg-emerald-500/10 border border-emerald-500/30 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">LIVE</div>
+          <div id="hsxStatLive" class="text-2xl font-bold text-white title-font mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl p-3 bg-gray-500/10 border border-white/10 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">OFFLINE</div>
+          <div id="hsxStatOffline" class="text-2xl font-bold text-white title-font mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl p-3 bg-red-500/10 border border-red-500/30 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-red-300">TOTAL</div>
+          <div id="hsxStatTotal" class="text-2xl font-bold text-white title-font mt-0.5">0</div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label class="text-[10px] font-bold uppercase tracking-wider text-red-300">Limit Puri Hone Ka Message</label>
+          <span id="hsxAdminLastSync" class="text-[10px] text-gray-400 font-mono">Live Sync</span>
+        </div>
+        <input type="text" id="hsxAdminLimitMsgInput" class="cyber-input w-full text-xs" value="Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi.">
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <input type="search" id="hsxAdminSearchInp" oninput="hsxRenderAdminUsers()" class="cyber-input flex-1 text-xs" placeholder="Search User ID...">
+        <div class="flex items-center gap-1.5">
+          <select id="hsxAdminFilterSel" onchange="hsxRenderAdminUsers()" class="cyber-input text-[11px] py-2 px-2.5">
+            <option value="all">All</option>
+            <option value="live">Live</option>
+            <option value="offline">Offline</option>
+            <option value="blocked">Locked</option>
+          </select>
+          <button type="button" onclick="hsxRefreshAdminStats()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-white">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="hsxAdminUsersContainer" class="space-y-2 max-h-[320px] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const HSX_ADMIN_SECRET = 'HSxMASTER786';
+const HSX_USERS_DB_KEY = 'hsx_single_users_v1';
+const HSX_SESSION_KEY = 'hsx_single_tab_id';
+const HSX_ACTIVE_WINDOW = 20;
+let hsxAdminPoll = null;
+let hsxAdminUsersCache = [];
+
+function hsxGetCurrentSessionId() {
+  let id = sessionStorage.getItem(HSX_SESSION_KEY);
+  if (!id) {
+    id = 'USER-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+    sessionStorage.setItem(HSX_SESSION_KEY, id);
+  }
+  return id;
+}
+
+function hsxReadUsersDb() {
+  try {
+    return JSON.parse(localStorage.getItem(HSX_USERS_DB_KEY) || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function hsxWriteUsersDb(db) {
+  localStorage.setItem(HSX_USERS_DB_KEY, JSON.stringify(db));
+}
+
+function hsxPingSession() {
+  const id = hsxGetCurrentSessionId();
+  const db = hsxReadUsersDb();
+  const now = Math.floor(Date.now() / 1000);
+  if (!db[id]) {
+    db[id] = {
+      id: id,
+      uses: 0,
+      maxLimit: 0,
+      blocked: false,
+      message: 'Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi.',
+      lastSeen: now
+    };
+  } else {
+    db[id].lastSeen = now;
+  }
+  hsxWriteUsersDb(db);
+  hsxSyncLockState();
+  if (!document.getElementById('hsxAdminDashboard')?.classList.contains('hidden')) {
+    hsxRefreshAdminStats();
+  }
+}
+
+function hsxSyncLockState() {
+  const id = hsxGetCurrentSessionId();
+  const db = hsxReadUsersDb();
+  const u = db[id];
+  const overlay = document.getElementById('hsxLockOverlay');
+  const msgEl = document.getElementById('hsxLockMessageText');
+  const idEl = document.getElementById('hsxLockSessionId');
+  if (idEl) idEl.textContent = id;
+  if (!overlay) return;
+
+  if (u && u.blocked) {
+    if (msgEl) msgEl.textContent = u.message || 'Apki limit puri ho gai ha.';
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+  } else {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+  }
+}
+
+function hsxRecordUsageAndCheckLock() {
+  const id = hsxGetCurrentSessionId();
+  const db = hsxReadUsersDb();
+  const now = Math.floor(Date.now() / 1000);
+  if (!db[id]) {
+    db[id] = {
+      id: id,
+      uses: 0,
+      maxLimit: 0,
+      blocked: false,
+      message: 'Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi.',
+      lastSeen: now
+    };
+  }
+  const u = db[id];
+  if (u.blocked) {
+    hsxSyncLockState();
+    return false;
+  }
+  u.uses = (u.uses || 0) + 1;
+  u.lastSeen = now;
+  if (u.maxLimit > 0 && u.uses > u.maxLimit) {
+    u.blocked = true;
+    hsxWriteUsersDb(db);
+    hsxSyncLockState();
+    return false;
+  }
+  hsxWriteUsersDb(db);
+  return true;
+}
+
+function hsxOpenAdminModal() {
+  const modal = document.getElementById('hsxAdminModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  if (sessionStorage.getItem('hsx_admin_panel_authed') === '1') {
+    hsxShowAdminDashboard();
+  }
+}
+
+function hsxCloseAdminModal() {
+  const modal = document.getElementById('hsxAdminModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  if (hsxAdminPoll) {
+    clearInterval(hsxAdminPoll);
+    hsxAdminPoll = null;
+  }
+}
+
+function hsxLoginAdmin() {
+  const val = document.getElementById('hsxAdminKeyInput').value.trim();
+  const err = document.getElementById('hsxAdminLoginErr');
+  if (val === HSX_ADMIN_SECRET) {
+    err.classList.add('hidden');
+    sessionStorage.setItem('hsx_admin_panel_authed', '1');
+    hsxShowAdminDashboard();
+  } else {
+    err.classList.remove('hidden');
+  }
+}
+
+function hsxShowAdminDashboard() {
+  document.getElementById('hsxAdminLoginBox').classList.add('hidden');
+  document.getElementById('hsxAdminDashboard').classList.remove('hidden');
+  document.getElementById('hsxAdminLogoutBtn')?.classList.remove('hidden');
+  hsxRefreshAdminStats();
+  if (!hsxAdminPoll) {
+    hsxAdminPoll = setInterval(hsxRefreshAdminStats, 5000);
+  }
+}
+
+function hsxLogoutAdmin() {
+  sessionStorage.removeItem('hsx_admin_panel_authed');
+  if (hsxAdminPoll) {
+    clearInterval(hsxAdminPoll);
+    hsxAdminPoll = null;
+  }
+  document.getElementById('hsxAdminDashboard').classList.add('hidden');
+  document.getElementById('hsxAdminLogoutBtn')?.classList.add('hidden');
+  document.getElementById('hsxAdminLoginBox').classList.remove('hidden');
+}
+
+function hsxRefreshAdminStats() {
+  const db = hsxReadUsersDb();
+  const now = Math.floor(Date.now() / 1000);
+  const list = Object.values(db);
+  let live = 0;
+  hsxAdminUsersCache = list.map(u => {
+    const isLive = (now - (u.lastSeen || 0)) <= HSX_ACTIVE_WINDOW;
+    if (isLive) live++;
+    return { ...u, online: isLive };
+  });
+  const total = hsxAdminUsersCache.length;
+  const offline = Math.max(0, total - live);
+
+  document.getElementById('hsxStatLive').textContent = live;
+  document.getElementById('hsxStatOffline').textContent = offline;
+  document.getElementById('hsxStatTotal').textContent = total;
+  const syncTag = document.getElementById('hsxAdminLastSync');
+  if (syncTag) syncTag.textContent = 'Updated: ' + new Date().toLocaleTimeString();
+
+  hsxRenderAdminUsers();
+}
+
+function hsxRenderAdminUsers() {
+  const container = document.getElementById('hsxAdminUsersContainer');
+  if (!container) return;
+  const filter = document.getElementById('hsxAdminFilterSel')?.value || 'all';
+  const query = (document.getElementById('hsxAdminSearchInp')?.value || '').toLowerCase().trim();
+
+  const filtered = hsxAdminUsersCache.filter(u => {
+    if (filter === 'live' && !u.online) return false;
+    if (filter === 'offline' && u.online) return false;
+    if (filter === 'blocked' && !u.blocked) return false;
+    if (query && !(u.id || '').toLowerCase().includes(query)) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="text-xs text-gray-500 text-center py-4">Abhi koi user record nahi hai.</div>';
+    return;
+  }
+
+  container.innerHTML = '';
+  filtered.forEach(u => {
+    const item = document.createElement('div');
+    item.className = 'rounded-xl p-3 bg-[#0e0f14] border border-white/10 space-y-2';
+    item.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-bold text-white font-mono">${u.id}</div>
+          <div class="text-[10px] text-gray-400">Used: <strong class="text-red-300">${u.uses || 0} bar</strong>${u.maxLimit > 0 ? ' / Limit: ' + u.maxLimit : ''}</div>
+        </div>
+        <div class="flex items-center gap-1.5 text-[10px] font-bold">
+          <span class="${u.online ? 'text-emerald-400' : 'text-gray-400'}">${u.online ? '● LIVE' : '○ OFFLINE'}</span>
+          <span class="px-2 py-0.5 rounded ${u.blocked ? 'bg-red-500/20 text-red-300' : 'bg-sky-500/15 text-sky-300'}">${u.blocked ? 'LOCKED' : 'ALLOWED'}</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <button type="button" onclick="hsxRunAdminCmd('${u.id}', 'lock')" class="px-2.5 py-1 rounded-lg bg-red-600/30 hover:bg-red-600 border border-red-500/40 text-[10px] font-bold text-white">Send Limit Msg &amp; Lock</button>
+        <button type="button" onclick="hsxRunAdminCmd('${u.id}', 'allow')" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 border border-emerald-500/40 text-[10px] font-bold text-emerald-200 hover:text-white">Allow</button>
+        <button type="button" onclick="hsxRunAdminCmd('${u.id}', 'limit')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/30 text-[10px] font-semibold text-amber-200">Set Limit</button>
+        <button type="button" onclick="hsxRunAdminCmd('${u.id}', 'reset')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-gray-300">Reset</button>
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function hsxRunAdminCmd(userId, cmd) {
+  const db = hsxReadUsersDb();
+  const u = db[userId];
+  if (!u) return;
+  const customMsg = document.getElementById('hsxAdminLimitMsgInput')?.value.trim() || 'Apki limit puri ho gai ha.';
+
+  if (cmd === 'lock') {
+    u.blocked = true;
+    u.message = customMsg;
+  } else if (cmd === 'allow') {
+    u.blocked = false;
+  } else if (cmd === 'reset') {
+    u.uses = 0;
+    u.blocked = false;
+  } else if (cmd === 'limit') {
+    const val = prompt('Max uses limit enter karein (0 = unlimited):', String(u.maxLimit || 0));
+    if (val === null) return;
+    const n = parseInt(val, 10);
+    if (!isNaN(n) && n >= 0) u.maxLimit = n;
+  }
+
+  hsxWriteUsersDb(db);
+  hsxRefreshAdminStats();
+  hsxSyncLockState();
+}
+
+hsxPingSession();
+setInterval(hsxPingSession, 5000);
+window.addEventListener('storage', () => {
+  hsxSyncLockState();
+  if (!document.getElementById('hsxAdminDashboard')?.classList.contains('hidden')) {
+    hsxRefreshAdminStats();
+  }
+});
+</script>
+
+
+<!-- Full-Screen Lock Overlay -->
+<div id="hsxServerLockOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center p-5" style="background: rgba(7, 8, 12, 0.97); backdrop-filter: blur(12px);">
+  <div class="panel-box w-full max-w-[400px] p-6 text-center space-y-4" style="border-color: rgba(255, 85, 79, 0.55); box-shadow: 0 0 40px rgba(255, 50, 50, 0.25);">
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400 text-2xl">
+      <i class="fas fa-ban"></i>
+    </div>
+    <h2 class="text-xl font-bold title-font uppercase tracking-wider text-white">ACCESS LOCKED</h2>
+    <p id="hsxServerLockMsg" class="text-xs text-red-300 leading-relaxed bg-red-500/10 border border-red-500/25 rounded-xl p-3">
+      Apki limit puri ho gai ha. Jab tak admin allow nahi karega, web open nahi hogi.
+    </p>
+    <div class="text-[11px] text-gray-400 font-mono">
+      User ID: <span id="hsxServerUserId" class="text-white">-</span>
+    </div>
+    <button type="button" onclick="hsxSyncServerUser()" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition" style="background: linear-gradient(90deg, #990000 0%, #ff3333 100%);">
+      <i class="fas fa-sync-alt mr-1"></i> Recheck Status
+    </button>
+  </div>
+</div>
+
+
+<script>
+const HSX_SERVER_API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+  ? window.location.origin
+  : 'http://127.0.0.1:8080';
+
+function hsxGetServerUserId() {
+  let id = localStorage.getItem('hsx_server_user_id');
+  if (!id) {
+    id = 'USR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    localStorage.setItem('hsx_server_user_id', id);
+  }
+  return id;
+}
+
+function hsxApplyServerLockUI(blocked, message) {
+  const overlay = document.getElementById('hsxServerLockOverlay');
+  const msgEl = document.getElementById('hsxServerLockMsg');
+  const idEl = document.getElementById('hsxServerUserId');
+  if (idEl) idEl.textContent = hsxGetServerUserId();
+  if (!overlay) return;
+  if (blocked) {
+    if (msgEl && message) msgEl.textContent = message;
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+  } else {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+  }
+}
+
+async function hsxSyncServerUser() {
+  try {
+    const res = await fetch(`${HSX_SERVER_API_BASE}/api/ping`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: hsxGetServerUserId() })
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    hsxApplyServerLockUI(Boolean(data.blocked), data.block_message);
+  } catch (e) {}
+}
+
+async function hsxRecordServerUsage() {
+  try {
+    const res = await fetch(`${HSX_SERVER_API_BASE}/api/use`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: hsxGetServerUserId() })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 403 || data.blocked) {
+      hsxApplyServerLockUI(true, data.block_message);
+      return false;
+    }
+    hsxApplyServerLockUI(false, data.block_message);
+    return true;
+  } catch (e) {
+    return true;
+  }
+}
+
+const origUpdateBioDirect = window.updateBioDirect;
+window.updateBioDirect = async function () {
+  const accessToken = tokenInp.value.trim();
+  const newBio = bioInp.value.trim();
+  if (!accessToken || !newBio) {
+    if (typeof origUpdateBioDirect === 'function') origUpdateBioDirect();
+    return;
+  }
+  const allowed = await hsxRecordServerUsage();
+  if (!allowed) return;
+  if (typeof origUpdateBioDirect === 'function') origUpdateBioDirect();
+};
+
+hsxSyncServerUser();
+setInterval(hsxSyncServerUser, 5000);
+</script>
+
+</body>
+</html>
